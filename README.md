@@ -103,3 +103,57 @@ const message = {
     "id": "id-del-partido"
   }
   ```
+
+<!-- docs:arquitectura -->
+
+---
+
+# Arquitectura del proyecto
+
+## Stack
+
+- Bun
+- TypeScript
+- Zod 4.3.6
+
+## Arquitectura
+
+- Flujo: mensaje → Zod → handler → service → store → publish al canal (`DEFAULT_CHANNEL`).
+
+### Estructura
+
+| Ruta | Contenido |
+|---|---|
+| `src/server.ts` | `Bun.serve`: HTTP + upgrade a WebSocket |
+| `src/handlers/` | Despacho de mensajes por tipo |
+| `src/schemas/` | Validación Zod |
+| `src/services/` | Lógica de partidos |
+| `src/store/` | Estado en memoria |
+| `src/config/` | Variables de entorno |
+
+## Puesta en marcha
+
+```bash
+bun install
+cp .env.template .env   # completar valores
+bun run dev
+```
+
+### Variables de entorno
+
+Definidas a partir de `.env.template`:
+
+- `PORT`
+- `DEFAULT_CHANNEL`
+
+## Scripts
+
+| Comando | Ejecuta |
+|---|---|
+| `bun run start` | `bun src/index.ts` |
+| `bun run dev` | `bun --hot src/index.ts` |
+
+## Notas
+
+- Estado en memoria: se pierde al reiniciar.
+- Puerto esperado por los clientes: 3200.
